@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>rembg UI</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+  <h1>rembg UI</h1>
+
+  <!-- タブ -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="single">単体処理</button>
+    <button class="tab-btn" data-tab="batch">一括処理</button>
+  </div>
+
+  <!-- 共通設定 -->
+  <div class="settings">
+    <div class="setting-row">
+      <label for="model-select">モデル</label>
+      <select id="model-select"></select>
+    </div>
+    <div class="setting-row">
+      <label>マスクのみ出力</label>
+      <div class="toggle-row">
+        <label class="switch">
+          <input type="checkbox" id="only-mask">
+          <span class="slider"></span>
+        </label>
+        <span style="font-size:0.8rem;color:#666;">ONにすると白黒マスク画像を出力</span>
+      </div>
+    </div>
+    <div class="setting-row">
+      <label>アルファマッティング</label>
+      <div class="toggle-row">
+        <label class="switch">
+          <input type="checkbox" id="alpha-toggle">
+          <span class="slider"></span>
+        </label>
+        <span style="font-size:0.8rem;color:#666;">髪の毛・細部を綺麗に抜く</span>
+      </div>
+    </div>
+    <div class="alpha-options" id="alpha-options">
+      <div class="setting-row">
+        <label>前景閾値 (fg)</label>
+        <div>
+          <div class="range-wrap">
+            <input type="range" id="alpha-fg" min="0" max="255" value="240">
+            <span class="range-val" id="alpha-fg-val">240</span>
+          </div>
+          <div class="hint">この値より明るいピクセルを「確実に残す」と判定。下げると暗めの前景を残しやすくなる。上げすぎると前景が欠ける。</div>
+        </div>
+      </div>
+      <div class="setting-row">
+        <label>背景閾値 (bg)</label>
+        <div>
+          <div class="range-wrap">
+            <input type="range" id="alpha-bg" min="0" max="255" value="10">
+            <span class="range-val" id="alpha-bg-val">10</span>
+          </div>
+          <div class="hint">この値より暗いピクセルを「確実に消す」と判定。上げると背景を積極的に消すが、暗い服・影まで消えやすくなる。</div>
+        </div>
+      </div>
+      <div class="setting-row">
+        <label>エロージョン</label>
+        <div>
+          <div class="range-wrap">
+            <input type="range" id="alpha-erode" min="0" max="40" value="10">
+            <span class="range-val" id="alpha-erode-val">10</span>
+          </div>
+          <div class="hint">輪郭を内側に縮める量（px）。上げると背景色の滲みを除去できる。上げすぎると輪郭が削れる。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 単体処理 -->
+  <div class="tab-panel active" id="tab-single">
+    <div class="upload-area" id="upload-area">
+      <p>クリックまたはドラッグ＆ドロップで画像を選択</p>
+      <div class="filename" id="filename">未選択</div>
+      <input type="file" id="file-input" accept="image/*">
+    </div>
+    <button class="run-btn" id="run-btn" disabled>背景を除去する</button>
+    <div class="status" id="status"></div>
+    <div class="preview" id="preview">
+      <div class="preview-box">
+        <h3>元画像</h3>
+        <div class="img-wrap"><img id="before-img" src="" alt="before"></div>
+      </div>
+      <div class="preview-box">
+        <h3>処理後</h3>
+        <div class="img-wrap"><img id="after-img" src="" alt="after"></div>
+      </div>
+    </div>
+    <button class="dl-btn" id="download-btn">ダウンロード</button>
+  </div>
+
+  <!-- 一括処理 -->
+  <div class="tab-panel" id="tab-batch">
+    <div class="upload-area" id="batch-upload-area">
+      <p>クリックまたはドラッグ＆ドロップで複数画像を選択</p>
+      <div class="filename" id="batch-filename">未選択</div>
+      <input type="file" id="batch-file-input" accept="image/*" multiple>
+    </div>
+    <div class="file-list" id="file-list">
+      <div class="file-list-title">選択ファイル</div>
+      <ul id="file-list-ul"></ul>
+    </div>
+    <button class="run-btn" id="batch-run-btn" disabled>一括処理してZIPでダウンロード</button>
+    <div class="status" id="batch-status"></div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
